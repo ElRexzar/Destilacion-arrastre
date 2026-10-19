@@ -82,7 +82,7 @@ with st.sidebar:
     eta_c = st.slider("Fraccion calor perdido eta_c", 0.0, 0.5, 0.0, 0.01, format="%.2f")
     t_cal = st.number_input("Tiempo de puesta en marcha (min)", value=33.0, step=1.0, format="%.0f",
                              help="Tiempo desde el encendido hasta la primera gota de condensado")
-    tf_min = st.slider("Tiempo de destilacion tf (min)", 10, 300, 88, 5)
+    tf_min = st.slider("Tiempo de destilacion tf (min)", 10, 300, 88, 1)
     tf_s   = tf_min*60.0
     t_cal_s= t_cal*60.0
     t_total_min = tf_min + t_cal
@@ -178,8 +178,8 @@ try:
 
         st.markdown("##### Proceso")
         c1, c2, c3, c4 = st.columns(4)
-        c1.metric("Rendimiento %Rend",    f"{fmt(rend_val,2)} %")
-        c2.metric("Calidad xc",           f"{fmt(xc_val*100,3)} %")
+        c1.metric("Recuperacion %Rec",    f"{fmt(rend_val,2)} %")
+        c2.metric("Calidad wc",           f"{fmt(xc_val*100,3)} %")
         c3.metric("Masa AE acumulada",    f"{fmt(mAE_val,3)} g")
         c4.metric("Volumen AE producido", f"{fmt(V_AE_val,3)} mL")
 
